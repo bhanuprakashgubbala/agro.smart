@@ -1,0 +1,54 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f4f7f4;
+    color: #0f2418;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+/* Subtle topographic grid background for AgriTech surfaces */
+.bg-topo {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(45, 147, 84, 0.06) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(16, 68, 37, 0.05) 0, transparent 40%),
+    linear-gradient(to right, rgba(21, 89, 48, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 89, 48, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+/* CCTV scanline effect for night-vision & surveillance viewport */
+.cctv-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-pipe-flow {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.8s linear infinite;
+}
