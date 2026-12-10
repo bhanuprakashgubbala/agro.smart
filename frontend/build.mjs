@@ -68,4 +68,5 @@ const html = `<!doctype html>
 </html>
 `;
 fs.writeFileSync(path.join(distDir, 'index.html'), html);
+fs.writeFileSync(path.join(distDir, '_redirects'), '/* /index.html 200\n');
 console.log('Built AGROCONNECT frontend -> dist/ successfully.');
