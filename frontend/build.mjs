@@ -30,6 +30,7 @@ await esbuild.build({
   outfile: path.join(assetsDir, 'index.js'),
   define: {
     'process.env.NODE_ENV': '"production"',
+    '__AGRO_API_URL__': JSON.stringify(process.env.VITE_API_URL || ''),
   },
 });
 

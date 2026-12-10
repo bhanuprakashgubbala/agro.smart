@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Sprout, ShieldCheck, ArrowRight, UserPlus, LogIn, Globe, Satellite, Cpu, Plane } from 'lucide-react';
-import { api, setToken } from '../api';
+import { Sprout, ShieldCheck, ArrowRight, UserPlus, LogIn, Globe, Satellite, Cpu, Plane, Server } from 'lucide-react';
+import { api, getApiOrigin, setApiOrigin, setToken } from '../api';
 
 const DEMO_ACCOUNTS = [
   { role: 'Farmer / Landowner', uid: 'FARM001', pw: 'Farm@123', badge: 'NRI Estate · 14.5 ac', color: 'bg-emerald-50/80 border-emerald-200 hover:border-emerald-400 text-emerald-900' },
@@ -27,6 +27,9 @@ export default function LoginPage({ onLogin, lang, setLang }) {
   });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showServerCfg, setShowServerCfg] = useState(false);
+  const [serverUrl, setServerUrl] = useState(getApiOrigin());
+  const [serverSaved, setServerSaved] = useState('');
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -260,6 +263,41 @@ export default function LoginPage({ onLogin, lang, setLang }) {
               </button>
             </form>
           )}
+
+          {/* Optional Remote Backend URL Configuration (for Netlify + Render/Railway split deploys) */}
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => { setShowServerCfg((s) => !s); setServerSaved(''); }}
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 hover:text-agro-700"
+            >
+              <Server className="h-3 w-3" />
+              {getApiOrigin() ? `Backend: ${getApiOrigin()}` : 'Configure Remote Backend Server URL (for Netlify)'}
+            </button>
+            {showServerCfg && (
+              <div className="mt-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm text-left space-y-2">
+                <p className="text-[11px] text-slate-500">
+                  Leave empty when running locally. On Netlify, paste your deployed Render/Railway FastAPI backend URL:
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    value={serverUrl}
+                    onChange={(e) => setServerUrl(e.target.value)}
+                    placeholder="https://agroconnect-api.onrender.com"
+                    className="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => { setApiOrigin(serverUrl); setServerSaved('Saved!'); }}
+                    className="rounded-lg bg-agro-600 px-3 py-1.5 text-xs font-bold text-white"
+                  >
+                    Save
+                  </button>
+                </div>
+                {serverSaved && <p className="text-[11px] font-semibold text-emerald-700">{serverSaved}</p>}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

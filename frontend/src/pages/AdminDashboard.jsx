@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Users, MapPin, DollarSign, ShieldAlert, Send, Search, CheckCircle2 } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
-import { api } from '../api';
+import { api, apiUrl } from '../api';
 import { PageHeader, StatCard, StatusPill } from '../components/UI';
 
 export default function AdminDashboard() {
@@ -207,7 +207,7 @@ export default function AdminDashboard() {
                   <td className="p-2.5">{f.acres} ac</td>
                   <td className="p-2.5">
                     {f.doc_filename ? (
-                      <a href={`/api/uploads/${f.doc_filename}`} target="_blank" rel="noreferrer" className="text-agro-700 underline">View Upload</a>
+                      <a href={apiUrl(`/uploads/${f.doc_filename}`)} target="_blank" rel="noreferrer" className="text-agro-700 underline">View Upload</a>
                     ) : 'No upload'}
                   </td>
                   <td className="p-2.5">

@@ -1,0 +1,18 @@
+[build]
+  base = "frontend"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+# Optional: once your Python FastAPI backend is deployed on Render/Railway,
+# uncomment the redirect below and replace with your backend URL, OR set
+# VITE_API_URL in Netlify Site Settings -> Environment variables.
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://agroconnect-api.onrender.com/api/:splat"
+#   status = 200
+#   force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

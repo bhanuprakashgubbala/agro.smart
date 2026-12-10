@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, Camera, ShieldCheck, CalendarDays, Plus, CheckCircle2 } from 'lucide-react';
-import { api } from '../api';
+import { api, apiUrl } from '../api';
 import { DemoBadge, PageHeader, StatusPill } from '../components/UI';
 
 export default function AICropAdvisory({ selectedFarmId }) {
@@ -161,7 +161,7 @@ export default function AICropAdvisory({ selectedFarmId }) {
               </div>
               {a.question && <p className="text-slate-600">Query: {a.question}</p>}
               {a.photo_filename && (
-                <a href={`/api/uploads/${a.photo_filename}`} target="_blank" rel="noreferrer" className="text-agro-700 font-semibold underline inline-block">
+                <a href={apiUrl(`/uploads/${a.photo_filename}`)} target="_blank" rel="noreferrer" className="text-agro-700 font-semibold underline inline-block">
                   View Uploaded Leaf Photo
                 </a>
               )}

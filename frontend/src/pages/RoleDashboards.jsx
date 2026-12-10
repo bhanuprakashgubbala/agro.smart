@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Stethoscope, Plane, Users, Wrench, ShieldCheck, CheckCircle2, XCircle, Plus, Clock,
 } from 'lucide-react';
-import { api } from '../api';
+import { api, apiUrl } from '../api';
 import { PageHeader, StatCard, StatusPill } from '../components/UI';
 
 /* ============================================================================
@@ -69,7 +69,7 @@ export function ExpertDashboard({ user }) {
               </div>
               {a.question && <p className="text-sm text-slate-700 bg-slate-50 rounded-xl p-3 border border-slate-100">Farmer Question: {a.question}</p>}
               {a.photo_filename && (
-                <img src={`/api/uploads/${a.photo_filename}`} alt="Uploaded crop leaf" className="h-36 rounded-xl border border-slate-200 object-cover" />
+                <img src={apiUrl(`/uploads/${a.photo_filename}`)} alt="Uploaded crop leaf" className="h-36 rounded-xl border border-slate-200 object-cover" />
               )}
 
               {a.status === 'verified' ? (

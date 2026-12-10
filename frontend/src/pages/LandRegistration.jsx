@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MapPin, Upload, FileCheck2, Plus, Layers, PenTool } from 'lucide-react';
-import { api } from '../api';
+import { api, apiUrl } from '../api';
 import FarmMap from '../components/FarmMap';
 import { PageHeader, StatusPill } from '../components/UI';
 
@@ -175,7 +175,7 @@ export default function LandRegistration() {
                 <div className="flex items-center gap-2">
                   {f.doc_filename && (
                     <a
-                      href={`/api/uploads/${f.doc_filename}`}
+                      href={apiUrl(`/uploads/${f.doc_filename}`)}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-700"

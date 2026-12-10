@@ -3,7 +3,7 @@ import {
   Video, Moon, Sun, ShieldAlert, History, Wrench, Compass, Crosshair,
   Camera, Circle, Square, Download, RefreshCw, VideoOff, Cpu, Sparkles, Trash2,
 } from 'lucide-react';
-import { api, getToken } from '../api';
+import { api, apiUrl, getToken } from '../api';
 import { DemoBadge, PageHeader, StatusPill } from '../components/UI';
 
 const CAT_COLORS = {
@@ -178,7 +178,7 @@ export default function SmartMonitoring({ selectedFarmId, setSelectedFarmId }) {
       fd.append('session_key', liveCamOn ? 'live_cam' : activeCam);
       fd.append('conf', '0.35');
 
-      const res = await fetch('/api/vision/detect', {
+      const res = await fetch(apiUrl('/vision/detect'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${getToken()}` },
         body: fd,
